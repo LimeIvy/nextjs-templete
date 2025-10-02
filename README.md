@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js テンプレートプロジェクト
 
-## Getting Started
+このプロジェクトは、Next.js15を使用したフルスタックWeb開発のためのテンプレートプロジェクトです。TypeScript、TailwindCSS、ESLint、Prettierが事前に設定されており、すぐに開発を開始できます。
 
-First, run the development server:
+## 技術スタック
+
+- **Next.js 15** - React フレームワーク
+- **TypeScript** - 型安全なJavaScript
+- **TailwindCSS** - ユーティリティファーストのCSSフレームワーク
+- **Shadcn/ui** - UIコンポーネント
+- **ESLint** - コード品質チェック
+- **Prettier** - コードフォーマッター
+
+## 事前設定済みの機能
+
+### 開発環境設定
+- VSCode設定（`.vscode/settings.json`）
+  - 保存時の自動フォーマット
+  - ESLint自動修正
+  - インポートの自動整理
+  - ファイルタイプ別のフォーマッター設定
+
+### コード品質管理
+- **ESLint設定**（`eslint.config.mjs`）
+  - Next.js推奨設定
+  - TypeScript対応
+  - React/React Hooks対応
+  - Prettier連携
+  - 命名規則の強制
+
+- **Prettier設定**（`.prettierrc`）
+  - 一貫したコードフォーマット
+  - 100文字の行長制限
+  - セミコロン必須
+  - ダブルクォート使用
+
+### GitHub設定
+- **プルリクエストテンプレート**（`.github/pull_request_template.md`）
+  - 変更内容の記録
+  - チェックリスト
+  - レビュアー指定
+
+## 使用方法
+
+### 開発サーバーの起動
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### コード品質チェック
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# ESLintチェック
+npm run lint
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# ESLint自動修正
+npm run lint:fix
 
-## Learn More
+# Prettierフォーマットチェック
+npm run format
 
-To learn more about Next.js, take a look at the following resources:
+# Prettier自動フォーマット
+npm run format:fix
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 両方の修正を実行
+npm run fix
+```
