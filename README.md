@@ -1,6 +1,6 @@
 # Next.js テンプレートプロジェクト
 
-このプロジェクトは、Next.js15を使用したフルスタックWeb開発のためのテンプレートプロジェクトです。TypeScript、TailwindCSS、ESLint、Prettierが事前に設定されており、すぐに開発を開始できます。
+このプロジェクトは、Next.js15を使用したフルスタックWeb開発のためのテンプレートプロジェクトです。TypeScript、TailwindCSS、Jest、ESLint、Prettierが事前に設定されており、feature-basedアーキテクチャでスケーラブルな開発を開始できます。
 
 ## 技術スタック
 
@@ -8,6 +8,8 @@
 - **TypeScript** - 型安全なJavaScript
 - **TailwindCSS** - ユーティリティファーストのCSSフレームワーク
 - **Shadcn/ui** - UIコンポーネント
+- **Jest** - テストフレームワーク
+- **React Testing Library** - Reactコンポーネントテスト
 - **ESLint** - コード品質チェック
 - **Prettier** - コードフォーマッター
 
@@ -19,6 +21,19 @@
   - ESLint自動修正
   - インポートの自動整理
   - ファイルタイプ別のフォーマッター設定
+
+### テスト環境設定
+- **Jest設定**（`jest.config.ts`）
+  - Next.js統合
+  - TypeScript対応
+  - React Testing Library統合
+  - 絶対パス（`@/`）サポート
+  - カバレッジレポート
+
+- **テスト構造**
+  - Feature-basedアーキテクチャ
+  - 機能別テスト分離（`features/*/__test__/`）
+  - ユニットテスト・スナップショットテスト対応
 
 ### コード品質管理
 - **ESLint設定**（`eslint.config.mjs`）
@@ -65,4 +80,35 @@ npm run format:fix
 
 # 両方の修正を実行
 npm run fix
+```
+
+### テスト実行
+
+```bash
+# 全テスト実行
+npm test
+
+# ウォッチモードでテスト実行
+npm run test:watch
+
+# 特定の機能のテストのみ実行
+npm test -- features/home
+```
+
+## プロジェクト構造
+
+このプロジェクトは**feature-basedアーキテクチャ**を採用しています：
+
+```
+src/
+├── app/                    # Next.js App Router
+├── components/             # 共有UIコンポーネント
+├── lib/                    # ユーティリティ関数
+features/                   # 機能別モジュール
+└── home/                   # ホーム機能
+    ├── components/         # 機能固有のコンポーネント
+    ├── hooks/              # カスタムフック
+    └── __test__/           # テストファイル
+        ├── home.test.tsx
+        └── home.snapshot.test.tsx
 ```
